@@ -24,7 +24,7 @@ import org.hl7.fhir.r4.model.Resource;
 public class PackageToBundle {
 
 	private static FhirContext ctxR4 = FhirContext.forR4();
-	private static Bundle.BundleType bundleType = Bundle.BundleType.TRANSACTION;
+	private static Bundle.BundleType bundleType = Bundle.BundleType.BATCH;
 	private static JsonParser jp = (JsonParser)ctxR4.newJsonParser();
 	
 	
