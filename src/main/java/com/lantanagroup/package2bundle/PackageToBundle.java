@@ -26,6 +26,7 @@ public class PackageToBundle {
 	private static FhirContext ctxR4 = FhirContext.forR4();
 	private static Bundle.BundleType bundleType = Bundle.BundleType.BATCH;
 	private static JsonParser jp = (JsonParser)ctxR4.newJsonParser();
+	private static String FHIR_BASE = "http://example.org/fhir/";
 	
 	
     public static void main( String[] args ){
@@ -76,6 +77,7 @@ public class PackageToBundle {
 						jls.load(fr);
 						IBaseResource r = jp.parseResource(jls);
 						BundleEntryComponent bec = b.addEntry().setResource((Resource)r);
+						bec.setFullUrl(FHIR_BASE + r.fhirType() + "/" + r.getIdElement().getIdPart());
 						bec.getRequest().setMethod(HTTPVerb.PUT).setUrl(r.fhirType() + "/" + r.getIdElement().getIdPart());
 						System.out.print(".");
 					} catch (Exception e) {
