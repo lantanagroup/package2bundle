@@ -14,7 +14,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 
 import org.codehaus.plexus.archiver.tar.TarGZipUnArchiver;
-import org.codehaus.plexus.logging.console.ConsoleLoggerManager;
+// import org.codehaus.plexus.logging.console.ConsoleLoggerManager;
 import org.hl7.fhir.instance.model.api.IBaseResource;
 import org.hl7.fhir.r4.model.Bundle;
 import org.hl7.fhir.r4.model.Bundle.BundleEntryComponent;
@@ -94,9 +94,10 @@ public class PackageToBundle {
     
     private void extractPackage (File sourceFile, File destDir) {
     		final TarGZipUnArchiver ua = new TarGZipUnArchiver();
-    		ConsoleLoggerManager manager = new ConsoleLoggerManager();
-    		manager.initialize();
-    		ua.enableLogging(manager.getLoggerForComponent("bla"));
+    	//	ConsoleLoggerManager manager = new ConsoleLoggerManager();
+    	//	manager.initialize();
+    	//	ua.enableLogging(manager.getLoggerForComponent("bla"));
+    		
     		ua.setSourceFile(sourceFile);
     		destDir.mkdirs();
     		ua.setDestDirectory(destDir);
